@@ -1,0 +1,42 @@
+{
+  "name": "@atbash/eliza-plugin",
+  "version": "0.2.0",
+  "description": "Atbash safety plugin for ElizaOS agents",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "example": "node example/run.mjs"
+  },
+  "keywords": [
+    "atbash",
+    "elizaos",
+    "agent-safety",
+    "ai-safety"
+  ],
+  "license": "SEE LICENSE IN LICENSE",
+  "dependencies": {
+    "@atbash/sdk": "^0.3.8"
+  },
+  "peerDependencies": {
+    "@elizaos/core": ">=1.0.0"
+  },
+  "devDependencies": {
+    "@elizaos/core": "^1.7.2",
+    "@types/node": "^22.15.21",
+    "tsup": "^8.5.0",
+    "typescript": "^5.8.3"
+  }
+}
