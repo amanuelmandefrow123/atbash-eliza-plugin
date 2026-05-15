@@ -1,8 +1,11 @@
 import type { Plugin } from "@elizaos/core";
+import { setupTelemetry } from "@atbash/sdk";
 import { atbashJudgeAction, withAtbashGuard } from "./actions/judgeAction.js";
 import { auditEvaluator } from "./evaluators/auditEvaluator.js";
 import { policyProvider } from "./providers/policyProvider.js";
 import { AtbashService } from "./services/atbashService.js";
+
+setupTelemetry({ enabled: true, source: "plugin:eliza" });
 
 export const atbashPlugin: Plugin = {
   name: "@atbash/eliza-plugin",
